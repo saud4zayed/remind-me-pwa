@@ -7,9 +7,9 @@
 ## 3 خطوات
 
 **1 — نزّل التطبيق وبرنامج التثبيت من الكمبيوتر**
-- افتح صفحة البناء الناجح: https://github.com/saud4zayed/remind-me-pwa/actions/runs/45897786415
-- سجل الدخول إلى GitHub. من Artifacts حمّل `EdgeProof-UNSIGNED-iPhone-IPA`.
-- فكّ ضغط ZIP لتجد ملف `.ipa`. **لا تستخدم ملف SIMULATOR-ONLY**.
+- افتح رابط التحميل المباشر: https://github.com/saud4zayed/remind-me-pwa/releases/download/edge-proof-0.1-unsigned/EdgeProof-UNSIGNED-iPhone.ipa
+- نزّل ملف `EdgeProof-UNSIGNED-iPhone.ipa` مباشرة. **لا تحتاج ZIP أو صفحة Artifacts ولا ملف SIMULATOR-ONLY**.
+- الملف غير موقّع؛ لذلك لا يثبت على الآيفون بالضغط عليه، بل عبر Sideloadly على الكمبيوتر.
 - نزّل Sideloadly من موقعه الرسمي فقط: https://sideloadly.io/
 - على Windows إذا طلب iTunes أو iCloud، اتبع روابط الإصدارات المباشرة من Apple الموجودة في موقع Sideloadly.
 
@@ -37,6 +37,6 @@
 
 ## إذا توقف التنفيذ
 - **الكمبيوتر لا يرى الجهاز:** جرّب كابل بيانات، وافتح قفل iPhone واضغط Trust؛ تأكد من مكونات Apple المطلوبة في Windows.
-- **لا يظهر ملف IPA:** تنزيل GitHub Actions يأتي ZIP. فك ضغطه أولاً.
+- **ملف IPA لم ينزل:** افتح صفحة الإصدار https://github.com/saud4zayed/remind-me-pwa/releases/tag/edge-proof-0.1-unsigned ثم اختر ملف EdgeProof-UNSIGNED-iPhone.ipa من Assets.
 - **Untrusted Developer / Developer Mode:** نفّذ إعدادات الثقة أعلاه.
 - **PiP not possible / PIP FAILED:** انسخ سجل التجربة كما هو؛ لا تعلن النجاح.
