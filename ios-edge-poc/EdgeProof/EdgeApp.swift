@@ -1,5 +1,6 @@
 import SwiftUI
 import AVKit
+import UIKit
 
 @main struct EdgeApp: App {
     @StateObject var model = EdgeModel()
@@ -17,9 +18,9 @@ struct EdgeScreen: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text("REMIND ME · EDGE LAB").font(.caption).tracking(2).foregroundStyle(.cyan)
-                    Text("Can iPhone hear the swipe?")
+                    Text("هل اللسان يستقبل السحب خارج التطبيق؟")
                         .font(.system(size: 28, weight: .bold, design: .rounded))
-                    Text("Try the same gestures INSIDE the app and in PiP over Home. We log which buttons and swipes reach our code.")
+                    Text("جرّب السحب والضغط داخل التطبيق أولاً، ثم اضغط START PiP وارجع للشاشة الرئيسية. بعدها افتح التطبيق وانسخ السجل.")
                         .font(.subheadline).foregroundStyle(.white.opacity(0.7))
                     SourcePanel(model: model).frame(height: 148)
                     HStack {
@@ -27,7 +28,14 @@ struct EdgeScreen: View {
                         Button("STOP PiP") { model.stop() }.buttonStyle(.bordered)
                     }
                     Text(model.status).font(.caption).foregroundStyle(.cyan)
-                    Text("EVENT LOG").font(.caption).bold()
+                    HStack {
+                        Text("سجل التجربة").font(.caption).bold()
+                        Spacer()
+                        Button("نسخ السجل") {
+                            UIPasteboard.general.string = model.events.reversed().joined(separator: "\n")
+                        }.font(.caption)
+                        Button("مسح") { model.clearLog() }.font(.caption)
+                    }
                     VStack(alignment: .leading, spacing: 7) {
                         ForEach(Array(model.events.enumerated()), id: \.offset) { _, event in
                             Text(event).font(.system(size: 11, design: .monospaced))
@@ -147,7 +155,7 @@ final class TouchPanel: UIView {
 
 @MainActor
 final class EdgeModel: NSObject, ObservableObject, AVPictureInPictureControllerDelegate {
-    @Published var events: [String]=[]
+    @Published var events: [String]=UserDefaults.standard.stringArray(forKey: "remind_me_edge_poc_logs") ?? []
     @Published var status="Preparing source ..."
     private var controller: AVPictureInPictureController?
     private var videoContent: AVPictureInPictureVideoCallViewController?
@@ -157,6 +165,11 @@ final class EdgeModel: NSObject, ObservableObject, AVPictureInPictureControllerD
         let time=DateFormatter.localizedString(from: Date(), dateStyle: .none, timeStyle: .medium)
         events.insert(time+" · "+line, at: 0)
         if events.count>50 { events.removeLast() }
+        UserDefaults.standard.set(events, forKey: "remind_me_edge_poc_logs")
+    }
+    func clearLog() {
+        events.removeAll()
+        UserDefaults.standard.removeObject(forKey: "remind_me_edge_poc_logs")
     }
     func attach(_ source: UIView) {
         guard controller == nil else { return }
