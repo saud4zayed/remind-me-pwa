@@ -1,5 +1,9 @@
 # REMIND ME Edge Proof — native Swift research
 
+**العربية:** [الخطوات المختصرة لتثبيت الاختبار مجاناً](INSTALL-AR.md)
+
+**Claude Code:** [مراجعة تقنية محددة، دون لمس تطبيق الإنتاج](CLAUDE_CODE_HANDOFF.md)
+
 We test whether VideoCall PiP can receive CUSTOM touch events while floating over normal iPhone Home and other apps. This is not a production reminder application.
 
 1. Install a correctly signed build on a normal physical iPhone.
@@ -17,6 +21,6 @@ PiP is intended for video calls. This experimental app is NOT an App Store distr
 https://developer.apple.com/documentation/avkit/adopting-picture-in-picture-for-video-calls
 
 ## Build without local Mac
-GitHub Actions compiles the project on a hosted macOS runner using XcodeGen. The build artifact is an UNSIGNED SIMULATOR app, not installable on physical iPhone. To test Home screen, Apple signing and a physical iPhone build are still required. Signing keys must never be committed in a public repository.
+GitHub Actions compiles the project on a hosted macOS runner using XcodeGen. The build workflow creates an unsigned simulator build and an **unsigned physical iPhone IPA**. The iPhone IPA must be signed locally with a free Apple ID (for example via Sideloadly) before physical-device installation. A passing build does not prove Home screen interactions work. See INSTALL-AR.md for simple steps. Signing keys must never be committed in a public repository.
 
 The code is isolated on branch edge-poc and does not modify the Cloudflare PWA or its main branch.
