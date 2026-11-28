@@ -7,7 +7,7 @@ on:
       - ".github/workflows/edge-poc-build.yml"
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: macos-15
@@ -57,3 +57,20 @@ jobs:
           name: EdgeProof-UNSIGNED-iPhone-IPA
           path: EdgeProof-UNSIGNED-iPhone.ipa
           if-no-files-found: error
+
+      - name: Publish direct IPA download link (unsigned experimental build)
+        if: success() && github.ref == 'refs/heads/edge-poc'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="edge-proof-0.1-unsigned"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "EdgeProof-UNSIGNED-iPhone.ipa" --clobber
+          else
+            gh release create "$TAG" "EdgeProof-UNSIGNED-iPhone.ipa" \
+              --target "$GITHUB_SHA" \
+              --prerelease \
+              --title "REMIND ME Edge Proof 0.1 — UNSIGNED test" \
+              --notes "Experimental unsigned iPhone IPA, intended solely for a personally signed sideload and touch-delivery research test. NOT installable directly from Safari; not App Store compatible or a functioning reminders app. Voice and reminders are simulated. No Apple ID or certificate required in CI."
+          fi
